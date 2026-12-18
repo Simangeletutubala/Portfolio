@@ -10,7 +10,8 @@ export interface Project {
   transferableStrengths: string[];
   metricsOrOutcome: string;
   githubUrl: string;
-  demoType: 'mathspark' | 'freshbite' | 'fitnesstracker';
+  liveUrl?: string;
+  demoType?: 'mathspark' | 'freshbite';
 }
 
 export interface SkillCategory {

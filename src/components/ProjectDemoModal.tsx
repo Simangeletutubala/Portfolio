@@ -1,33 +1,62 @@
 import React, { useState } from 'react';
 import { Project } from '../types';
-import { X, CheckCircle2, ShoppingBag, Plus, Minus, ArrowRight, RotateCcw, Trophy, Sparkles, ExternalLink, Code2 } from 'lucide-react';
+import { X, CheckCircle2, ShoppingBag, Plus, Minus, ArrowRight, RotateCcw, Trophy, Sparkles, Code2 } from 'lucide-react';
 
 interface ProjectDemoModalProps {
   project: Project | null;
   onClose: () => void;
+  theme: "dark" | "light";
 }
 
-export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({ project, onClose }) => {
+export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({
+  project,
+  onClose,
+  theme,
+}) => {
+  const isDark = theme === "dark";
+
   if (!project) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div 
-        className="relative w-full max-w-4xl max-h-[90vh] flex flex-col bg-[#0F172A] border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden"
+      <div
+        className={`relative w-full max-w-4xl max-h-[90vh] flex flex-col ${
+          isDark
+            ? "bg-[#0F172A] border-slate-700/80"
+            : "bg-white border-purple-200"
+        } border rounded-2xl shadow-2xl overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#0B132B]/80">
+        <div
+          className={`flex items-center justify-between px-6 py-4 border-b ${
+            isDark
+              ? "border-slate-800 bg-[#0B132B]/80"
+              : "border-purple-100 bg-purple-50"
+          }`}
+        >
           <div className="flex items-center gap-3">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-lg font-bold text-white font-heading">{project.title}</h3>
+                <h3
+                  className={`text-lg font-bold font-heading ${
+                    isDark ? "text-white" : "text-slate-900"
+                  }`}
+                >
+                  {project.title}
+                </h3>
                 <span className="text-xs text-sky-400 font-mono px-2 py-0.5 rounded bg-sky-950/50 border border-sky-800/40">
-                  Interactive Live Demo
+                  Interactive Preview
                 </span>
               </div>
-              <p className="text-xs text-slate-400">{project.tagline}</p>
+              <p
+                className={`text-xs ${
+                  isDark ? "text-slate-400" : "text-slate-600"
+                }`}
+              >
+                {project.tagline}
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -52,13 +81,18 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({ project, onC
 
         {/* Demo Content Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
-          {project.demoType === 'mathspark' && <MathSparkSimulator />}
-          {project.demoType === 'freshbite' && <FreshBiteSimulator />}
-          {project.demoType === 'fitnesstracker' && <FitnessTrackerSimulator />}
+          {project.demoType === "mathspark" && <MathSparkSimulator />}
+          {project.demoType === "freshbite" && <FreshBiteSimulator />}
 
           {/* Project Architecture & Transferable Highlights */}
           <div className="mt-8 pt-6 border-t border-slate-800/80 grid sm:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 bg-slate-900/50 border border-slate-800 rounded-xl">
+            <div
+              className={`p-4 rounded-xl border ${
+                isDark
+                  ? "bg-slate-900/50 border-slate-800"
+                  : "bg-purple-50 border-purple-100"
+              }`}
+            >
               <h4 className="font-semibold text-sky-300 mb-2 font-heading flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" /> Architectural Decisions
               </h4>
@@ -73,7 +107,8 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({ project, onC
             </div>
             <div className="p-4 bg-slate-900/50 border border-slate-800 rounded-xl">
               <h4 className="font-semibold text-emerald-300 mb-2 font-heading flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Transferable Competencies
+                <CheckCircle2 className="w-3.5 h-3.5" /> Transferable
+                Competencies
               </h4>
               <ul className="space-y-1.5 text-slate-400">
                 {project.transferableStrengths.map((str, idx) => (
@@ -88,10 +123,18 @@ export const ProjectDemoModal: React.FC<ProjectDemoModalProps> = ({ project, onC
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-between px-6 py-3 border-t border-slate-800/80 bg-slate-950/60 text-xs text-slate-400">
+        <div
+          className={`flex items-center justify-between px-6 py-3 border-t text-xs ${
+            isDark
+              ? "border-slate-800/80 bg-slate-950/60 text-slate-400"
+              : "border-purple-100 bg-purple-50 text-slate-600"
+          }`}
+        >
           <div className="flex items-center gap-2">
             <span>Built with:</span>
-            <span className="text-slate-300 font-mono">{project.technologies.join(' · ')}</span>
+            <span className="text-slate-300 font-mono">
+              {project.technologies.join(" · ")}
+            </span>
           </div>
           <button
             onClick={onClose}
@@ -533,184 +576,6 @@ const FreshBiteSimulator: React.FC = () => {
           </div>
         </div>
       )}
-    </div>
-  );
-};
-
-/* --- 3. Fitness Challenge Tracker Simulator --- */
-const FitnessTrackerSimulator: React.FC = () => {
-  interface Challenge {
-    id: string;
-    title: string;
-    goal: number;
-    unit: string;
-    current: number;
-    participants: number;
-    daysLeft: number;
-  }
-
-  const [activeChallenge, setActiveChallenge] = useState<Challenge>({
-    id: 'c1',
-    title: '30-Day Step Expedition',
-    goal: 300000,
-    unit: 'steps',
-    current: 184500,
-    participants: 48,
-    daysLeft: 12
-  });
-
-  const [logInput, setLogInput] = useState<string>('8500');
-  const [recentLogs, setRecentLogs] = useState<{ day: string; amount: number }[]>([
-    { day: 'Today', amount: 8500 },
-    { day: 'Yesterday', amount: 10200 },
-    { day: '2 days ago', amount: 9400 }
-  ]);
-
-  const [leaderboard, setLeaderboard] = useState([
-    { rank: 1, name: 'Simangele T. (You)', progress: 61.5, badge: 'On Track' },
-    { rank: 2, name: 'Kamohelo M.', progress: 58.2, badge: 'Challenger' },
-    { rank: 3, name: 'David K.', progress: 54.0, badge: 'Consistent' },
-    { rank: 4, name: 'Naledi P.', progress: 49.8, badge: 'Rising' }
-  ]);
-
-  const handleLogProgress = () => {
-    const val = Number(logInput);
-    if (!val || val <= 0) return;
-    const newCurrent = Math.min(activeChallenge.goal, activeChallenge.current + val);
-    setActiveChallenge(prev => ({ ...prev, current: newCurrent }));
-    setRecentLogs(prev => [{ day: 'Just now', amount: val }, ...prev.slice(0, 2)]);
-    const updatedPct = Number(((newCurrent / activeChallenge.goal) * 100).toFixed(1));
-    setLeaderboard(prev => [
-      { ...prev[0], progress: updatedPct },
-      ...prev.slice(1)
-    ]);
-    setLogInput('');
-  };
-
-  const percentage = Math.min(100, Math.round((activeChallenge.current / activeChallenge.goal) * 100));
-
-  return (
-    <div className="space-y-6">
-      <div className="p-4 bg-sky-950/30 border border-sky-900/40 rounded-xl">
-        <h4 className="text-sm font-semibold text-sky-200 mb-1">Full-Stack Data Modeling: Activity Stream & Leaderboard Computation</h4>
-        <p className="text-xs text-slate-300">
-          Demonstrates cumulative aggregation queries, dynamic ranking algorithms, streak calculations, and visual progress meters.
-        </p>
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-6">
-        {/* Challenge Progress Card */}
-        <div className="p-5 bg-slate-900 border border-slate-800 rounded-xl space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Active Challenge</span>
-            <span className="text-xs text-sky-400 font-mono bg-sky-950/60 px-2 py-0.5 rounded border border-sky-800/40">
-              {activeChallenge.daysLeft} days remaining
-            </span>
-          </div>
-
-          <div>
-            <h4 className="text-lg font-bold text-white font-heading">{activeChallenge.title}</h4>
-            <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-2xl font-bold font-mono text-emerald-400">
-                {activeChallenge.current.toLocaleString()}
-              </span>
-              <span className="text-xs text-slate-400 font-mono">
-                / {activeChallenge.goal.toLocaleString()} {activeChallenge.unit}
-              </span>
-            </div>
-          </div>
-
-          {/* Progress Bar */}
-          <div className="space-y-1.5">
-            <div className="flex justify-between text-xs text-slate-400">
-              <span>Goal Completion</span>
-              <span className="font-mono text-slate-200 font-bold">{percentage}%</span>
-            </div>
-            <div className="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all duration-500 rounded-full"
-                style={{ width: `${percentage}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Log Entry Form */}
-          <div className="p-3 bg-slate-950/60 rounded-lg border border-slate-800 space-y-2">
-            <label className="text-xs text-slate-300 font-medium block">Log Activity Entry</label>
-            <div className="flex gap-2">
-              <input
-                type="number"
-                value={logInput}
-                onChange={(e) => setLogInput(e.target.value)}
-                placeholder="Enter steps..."
-                className="flex-1 px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-white font-mono text-xs focus:outline-none focus:border-sky-500"
-              />
-              <button
-                onClick={handleLogProgress}
-                className="px-3 py-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs rounded-lg transition-colors"
-              >
-                Log Steps
-              </button>
-            </div>
-          </div>
-
-          {/* Recent Logs */}
-          <div className="text-xs space-y-1">
-            <span className="text-slate-500 block">Recent activity logs:</span>
-            {recentLogs.map((log, i) => (
-              <div key={i} className="flex justify-between text-slate-400 py-0.5 border-b border-slate-800/40 last:border-0">
-                <span>{log.day}</span>
-                <span className="font-mono text-slate-300">+{log.amount.toLocaleString()} steps</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Dynamic Leaderboard */}
-        <div className="p-5 bg-slate-900 border border-slate-800 rounded-xl space-y-3">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-            <span className="text-sm font-bold text-white flex items-center gap-1.5 font-heading">
-              <Trophy className="w-4 h-4 text-amber-400" /> Community Leaderboard
-            </span>
-            <span className="text-xs text-slate-400 font-mono">{activeChallenge.participants} Challengers</span>
-          </div>
-
-          <div className="space-y-2">
-            {leaderboard.map((item) => (
-              <div
-                key={item.rank}
-                className={`p-2.5 rounded-lg border flex items-center justify-between text-xs transition-colors ${
-                  item.rank === 1
-                    ? 'bg-sky-950/30 border-sky-800/60 text-white'
-                    : 'bg-slate-950/40 border-slate-800/80 text-slate-300'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className={`w-5 h-5 rounded-full flex items-center justify-center font-bold text-[11px] ${
-                    item.rank === 1 ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-400'
-                  }`}>
-                    {item.rank}
-                  </span>
-                  <div>
-                    <span className="font-medium text-slate-100">{item.name}</span>
-                    <span className="block text-[10px] text-slate-500">{item.badge}</span>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <span className="font-mono font-bold text-sky-400">{item.progress}%</span>
-                  <div className="w-16 h-1.5 bg-slate-800 rounded-full mt-1 overflow-hidden">
-                    <div className="h-full bg-sky-400 rounded-full" style={{ width: `${item.progress}%` }} />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-[11px] text-slate-500 pt-2 text-center">
-            Rankings recalculate instantly upon asynchronous activity sync.
-          </p>
-        </div>
-      </div>
     </div>
   );
 };
